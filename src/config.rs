@@ -113,8 +113,17 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
-pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
+// NEADESK : l’adresse et la clé du serveur NEADESK sont fournies au moment de la
+// compilation (secrets GitHub RENDEZVOUS_SERVER et RS_PUB_KEY), pour ne pas les
+// écrire dans le code public. Sans ces secrets, on garde les valeurs d’origine.
+pub const RENDEZVOUS_SERVERS: &[&str] = &[match option_env!("RENDEZVOUS_SERVER") {
+    Some(s) if !s.is_empty() => s,
+    _ => "rs-ny.rustdesk.com",
+}];
+pub const RS_PUB_KEY: &str = match option_env!("RS_PUB_KEY") {
+    Some(k) if !k.is_empty() => k,
+    _ => "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=",
+};
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
 pub const RELAY_PORT: i32 = 21117;
